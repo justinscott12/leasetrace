@@ -37,7 +37,8 @@ function parseSection(html: string, url: string): Section {
   // .text() glues adjacent blocks together ("shall:Comply"); pad them first.
   const blockText = (node: cheerio.Cheerio<Element>) => {
     // Only block-level units get padding; inline markup (fractions, links) must not.
-    node.find("div, span[class~=Text], span[class~=Number]").append(" ");
+    // <p> covers the centered form headings ("FEE IN LIEU OF SECURITY DEPOSIT", "FLOOD DISCLOSURE").
+    node.find("div, p, span[class~=Text], span[class~=Number]").append(" ");
     return clean(node.text());
   };
 
