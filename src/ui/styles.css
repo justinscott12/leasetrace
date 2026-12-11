@@ -165,6 +165,7 @@ mark.hl.active { outline: 2px solid var(--ink); outline-offset: 1px; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding-block: 40px 56px; }
 .hero h1 { max-width: 15ch; }
 .hero .lede { font-size: var(--t-l); color: var(--ink-soft); margin: 20px 0 28px; max-width: 34ch; line-height: 1.45; }
+.hero .hero-note { font-size: var(--t-s); color: var(--ink-soft); margin: 14px 0 0; }
 .hero-paper { font-size: 0.97rem; transform: rotate(0.6deg); }
 .hero-paper .clause-no { font-family: var(--sans); font-weight: 700; font-size: var(--t-s); }
 .hero-paper mark.hl { cursor: default; animation: sweep 700ms ease-out both; animation-delay: var(--d, 0ms); }

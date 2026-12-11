@@ -1,6 +1,6 @@
 # Label policy
 
-How golden-set leases are labeled where the statute's text leaves room for interpretation. Justin decides these; the
+How golden-set leases are labeled where the statute's text leaves room for interpretation. I decide these; the
 extractor's fact definitions (`src/pipeline/prompt.ts`) and the rules (`src/rules/rules.ts`) follow them. Every eval
 label must agree with this file. LeaseTrace gives information, not legal advice; these are product labeling choices.
 

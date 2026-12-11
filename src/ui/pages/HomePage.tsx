@@ -74,6 +74,7 @@ export function HomePage() {
               Check your own lease
             </a>
           </div>
+          <p className="hero-note">Information, not legal advice.</p>
         </div>
         <HeroPaper />
       </section>

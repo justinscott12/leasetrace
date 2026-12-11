@@ -1,5 +1,7 @@
 # LeaseTrace
 
+[![tests](https://github.com/justinscott12/leasetrace/actions/workflows/ci.yml/badge.svg)](https://github.com/justinscott12/leasetrace/actions/workflows/ci.yml)
+
 Checks a **Florida residential lease** against Chapter 83, Part II of the 2026 Florida Statutes. It marks every clause that
 conflicts with the statute, says why in plain English, shows the statute text it comes from, and suggests replacement wording.
 
@@ -19,7 +21,7 @@ right severity):
 | Hard set: 4 long leases with problems buried in boilerplate | 92.9% | 92.9% |
 | **All** | **97.0%** | **97.0%** |
 
-**0 fabricated citations** (the model can't cite; see below). About **$0.07 and 20 seconds per audit**. The one remaining
+**0 fabricated citations** (the model can't cite; see below). About **$0.07 and 20 seconds per audit** with prompt caching (the first audit, which writes the cache, costs about $0.22). The one remaining
 failure, the model-by-model cost table and every number's source are on the [evals page](https://justinscott12.github.io/leasetrace/#/evals),
 generated from the stored runs in [`evals/results/`](evals/results).
 

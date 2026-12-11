@@ -1,0 +1,18 @@
+name: tests
+on:
+  pull_request:
+  push:
+    branches: [main, v2]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      # unit and rule tests only; live evals cost money and never run in CI
+      - run: npm test

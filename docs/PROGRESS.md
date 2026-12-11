@@ -1,10 +1,10 @@
 # Progress
 
-Resume: read `BUILD_PROMPT.md` → `docs/DECISIONS.md` → this file. Then `npm i && npm test`.
-`npm run eval -- --dry` lists the golden set for free; live eval runs cost money (ask Justin first).
+Resume: read `docs/DECISIONS.md`, then this file. Then `npm i && npm test`.
+`npm run eval -- --dry` lists the golden set for free; live eval runs cost money (each run logs its cost).
 
 ## A. Foundations
-- [x] Teach-mode Decisions 1–3 (+ 2b silence semantics) — see DECISIONS.md
+- [x] Decisions 1–3 (+ 2b silence semantics) — see DECISIONS.md
 - [x] Repo scaffold (TS strict, vitest, tsx). UI framework deliberately deferred to Milestone C.
 - [x] Corpus fetch script `scripts/fetch-corpus.ts` → `corpus/part2.json`
   - 2026 Florida Statutes, retrieved 2026-10-28 from leg.state.fl.us, 40 sections (83.40–83.684), 256 subsections, ~21K tokens
@@ -12,7 +12,7 @@ Resume: read `BUILD_PROMPT.md` → `docs/DECISIONS.md` → this file. Then `npm 
 - [x] Rule set: 18 rules in `src/rules/rules.ts`, each with a statute quote verified against the corpus by `tests/corpus.test.ts`
 - [x] Unit tests: 75 passing (boundaries, silence, unclear, near-misses like the SFH/duplex 83.51(1) waiver)
 - [x] GitHub: repo renamed to `justinscott12/leasetrace` (old URL redirects); v1 saved on `v1-legacy` @ 4f605fb; v2 work lives on the `v2` branch.
-- [ ] At launch (Milestone C deploy): swap `main` to v2 and update the repo description (it still says "commercial lease… LangGraph").
+- [x] At launch: `main` swapped to v2 and the repo description updated.
 
 ### Rules (id → citation)
 deposit-holding 83.49(1) · deposit-disclosure 83.49(2) · deposit-return-deadline 83.49(3)(a) · deposit-claim-deadline 83.49(3)(a) ·
@@ -45,7 +45,7 @@ federal fair housing, jury waivers, commercial leases.
   - 4 findings, all on interpretation boundaries: 3 are the label questions below, plus 1 `review` on repair entry
     (24h notice applies only when nobody's home) — tri-state working as designed.
   - Cache hit not yet verified (a second call was deferred to stay inside the approved spend). Eval runs will show it.
-- [x] Justin answered the label questions; fact definitions, utility rule and tests updated.
+- [x] Label questions answered; fact definitions, utility rule and tests updated.
 - [x] Re-ran the real lease twice after the label changes (2026-11-01):
   - **Cache verified:** run 1 wrote 32.1K prefix tokens ($0.41, 55 s); run 2 read all 32.1K from cache ($0.27, 60 s).
     Latency is dominated by ~7K output tokens, not input.
@@ -69,8 +69,8 @@ federal fair housing, jury waivers, commercial leases.
     still flagged as a maintenance waiver despite the explicit exclusion. The rest are new interpretation questions (below).
   - **Lesson:** stop tuning on one lease. Further prompt changes need the golden set and repeated runs to show a real delta;
     otherwise this is overfitting to a single example.
-- [x] Justin answered round 2 of label questions; rules, schema, prompt and tests updated (not re-run live).
-- [x] Decisions 4–5 decided and logged (teach mode off): deterministic grading against hand labels; the model emits no
+- [x] Round 2 of label questions answered; rules, schema, prompt and tests updated (not re-run live).
+- [x] Decisions 4–5 decided and logged: deterministic grading against hand labels; the model emits no
       citations at all. See DECISIONS.md.
 - [x] Golden set: 22 fictional leases in `evals/leases/` (13 dev, 9 test), each with `*.labels.json`. Varied form: plain,
       articled, a scanned-looking one with page headers and broken lines, a texted rental, a lease pasted from a forwarded
@@ -148,8 +148,8 @@ federal fair housing, jury waivers, commercial leases.
 - [x] Portfolio, LIVE 2026-11-02 (portfolio main @ 22751a3, branch `leasetrace`): LeaseTrace is the first card under Live & published in
       `lib/projects.ts` (old LegalTrace prototype card removed), screenshot `public/projects/leasetrace.webp`, case study at
       `app/projects/leasetrace/page.tsx`. Homepage "Featured work" unchanged (its subtitle claims real users).
-- [ ] **Next unchecked item:** Justin approves labels (`evals/REVIEW.md`, 30 cases; flip `"approved": true`, then
-      `npm run site:data` and push so the evals page drops "awaiting review"); one live BYOK check with his key.
+- [ ] **Next unchecked item:** human review of the labels (`evals/REVIEW.md`, 30 cases; flip `"approved": true`, then
+      `npm run site:data` and push so the evals page drops "awaiting review"); one live check with a real key.
 - [ ] Possible v2.1: deadline-style notice ("by the 15th") → report the shortest notice it allows; needs fresh held-out
       leases to re-measure, since the failure was found on a test lease. Re-run the model sweep on the final prompt (~$3).
 - [x] First honest scores → test recall ≥ 0.9, fabricated citations = 0 (met on the current set; see the saturation caveat)
@@ -170,14 +170,13 @@ to third-party crime or stored property → compliant. Encoded as values the rul
 A private precision check on a real lease lives in `private/` (gitignored; see `private/NOTES.md` locally).
 
 ## C. Demo UI
-- [ ] Decision 6 (lease input), replays, audit view, evals page, how-it-works, deploy
+- [x] Decision 6 (lease input), replays, audit view, evals page, how-it-works, deploy
 
 ## D. Portfolio launch
-- [ ] Portfolio card update, case study, recording
+- [x] Portfolio card update and case study (live 2026-11-02)
 
 ## Environment notes
-- Node is 20.9 (past EOL). Current TypeScript 7 and vitest 4 won't run on it, so they're pinned to typescript@5.9 and vitest@3.
-  Upgrade Node to the current LTS and unpin them.
+- CI runs Node 22. Local Node was 20.9, so typescript@5.9 and vitest@3 stay pinned until local Node is upgraded too.
 
 ## Session log
 - 2026-10-28: Milestone A done except v1-legacy branch. Extraction pipeline built and unit-tested (no real API call yet). Nothing committed. Renamed LegalTrace → LeaseTrace locally (package, docs, decision logs). Folder renamed to `workspace/leasetrace`. GitHub repo still `justinscott12/legaltrace`; rename it there when v2 is pushed.
